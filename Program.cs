@@ -10,52 +10,21 @@ namespace ExamTerm2_2
     {
         static void Main(string[] args)
         {
-            int i = 1;
-            Console.WriteLine(@"
+            string methodPrefix = "Question";
+            Type type = typeof(Program);
+            // 設問数
+            int count = 9;
+            for (int i = 0; i < count; i++)
+            {
+                string index = (i + 1).ToString().PadLeft(2, '0');
+                string methodName = methodPrefix + index;
+                Console.WriteLine(@"
 -------------------
 問{0}
--------------------", (i++).ToString().PadLeft(2, '0'));
-            Program.Question01();
-            Console.WriteLine(@"
--------------------
-問{0}
--------------------", (i++).ToString().PadLeft(2, '0'));
-            Program.Question02();
-            Console.WriteLine(@"
--------------------
-問{0}
--------------------", (i++).ToString().PadLeft(2, '0'));
-            Program.Question03();
-            Console.WriteLine(@"
--------------------
-問{0}
--------------------", (i++).ToString().PadLeft(2, '0'));
-            Program.Question04();
-            Console.WriteLine(@"
--------------------
-問{0}
--------------------", (i++).ToString().PadLeft(2, '0'));
-            Program.Question05();
-            Console.WriteLine(@"
--------------------
-問{0}
--------------------", (i++).ToString().PadLeft(2, '0'));
-            Program.Question06();
-            Console.WriteLine(@"
--------------------
-問{0}
--------------------", (i++).ToString().PadLeft(2, '0'));
-            Program.Question07();
-            Console.WriteLine(@"
--------------------
-問{0}
--------------------", (i++).ToString().PadLeft(2, '0'));
-            Program.Question08();
-            Console.WriteLine(@"
--------------------
-問{0}
--------------------", (i++).ToString().PadLeft(2, '0'));
-            Program.Question09();
+-------------------", index);
+                MethodInfo methodInfo = type.GetMethod(methodName, BindingFlags.NonPublic | BindingFlags.Static);
+                methodInfo.Invoke(type, null);
+            }
         }
 
         /// <summary>
