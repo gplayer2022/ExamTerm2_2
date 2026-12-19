@@ -3,17 +3,22 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Reflection;
 
 namespace ExamTerm2_2
 {
     internal class Program
     {
+        /// <summary>
+        /// メインメソッド内は触らないでね！
+        /// </summary>
+        /// <param name="args"></param>
         static void Main(string[] args)
         {
-            string methodPrefix = "Question";
-            Type type = typeof(Program);
             // 設問数
             int count = 9;
+            string methodPrefix = "Question";
+            Type type = typeof(Program);
             for (int i = 0; i < count; i++)
             {
                 string index = (i + 1).ToString().PadLeft(2, '0');
